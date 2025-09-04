@@ -1,0 +1,52 @@
+.users-container {
+  padding: 20px;
+}
+
+.filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.users-table {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.user-role, .user-status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.user-role.customer {
+  background-color: #e3f2fd;
+  color: #1565c0;
+}
+
+.user-role.employee {
+  background-color: #f3e5f5;
+  color: #7b1fa2;
+}
+
+.user-role.admin {
+  background-color: #e8f5e8;
+  color: #2e7d32;
+}
+
+.user-status.active {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.user-status.inactive {
+  background-color: #e2e3e5;
+  color: #383d41;
+}
+
+.user-status.suspended {
+  background-color: #f8d7da;
+  color: #721c24;
+}

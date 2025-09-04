@@ -1,0 +1,172 @@
+<div class="transfers-container">
+  <!-- Header -->
+  <div class="transfers-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h1>Transfer Money</h1>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="transfers-content">
+    <mat-card class="transfer-card">
+      <mat-card-header>
+        <mat-card-title>Make a Transfer</mat-card-title>
+        <mat-card-subtitle>Transfer money between accounts or to external accounts</mat-card-subtitle>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <mat-stepper #stepper class="transfer-stepper" [linear]="false">
+          <!-- Step 1: Transfer Type -->
+          <mat-step label="Transfer Type">
+            <div class="step-content">
+              <h3>Select Transfer Type</h3>
+              <p>Choose how you want to transfer your money</p>
+              
+              <div class="transfer-type-options">
+                <div 
+                  class="transfer-option"
+                  [class.selected]="selectedTransferType === 'INTERNAL'"
+                  (click)="selectedTransferType = 'INTERNAL'; onTransferTypeChange()">
+                  <div class="option-icon">
+                    <mat-icon>account_balance</mat-icon>
+                  </div>
+                  <div class="option-content">
+                    <h4>Internal Transfer</h4>
+                    <p>Transfer between your own accounts</p>
+                  </div>
+                </div>
+                
+                <div 
+                  class="transfer-option"
+                  [class.selected]="selectedTransferType === 'EXTERNAL'"
+                  (click)="selectedTransferType = 'EXTERNAL'; onTransferTypeChange()">
+                  <div class="option-icon">
+                    <mat-icon>account_balance_wallet</mat-icon>
+                  </div>
+                  <div class="option-content">
+                    <h4>External Transfer</h4>
+                    <p>Transfer to another bank account</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="step-actions">
+              <button mat-raised-button color="primary" (click)="nextStep()">
+                Next
+              </button>
+            </div>
+          </mat-step>
+
+          <!-- Step 2: Transfer Details -->
+          <mat-step label="Transfer Details">
+            <form [formGroup]="transferForm">
+              <div class="step-content">
+                <h3>Transfer Details</h3>
+                <p>Enter the transfer information</p>
+                
+                <div class="form-fields">
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>From Account</mat-label>
+                    <mat-select formControlName="fromAccount">
+                      <mat-option *ngFor="let account of accounts" [value]="account.id">
+                        {{ account.accountNumber }} - {{ account.accountType }} (${{ account.balance | number:'1.2-2' }})
+                      </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="transferForm.get('fromAccount')?.hasError('required')">
+                      Please select a source account
+                    </mat-error>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>To Account</mat-label>
+                    <input matInput formControlName="toAccount" placeholder="Enter account number">
+                    <mat-error *ngIf="transferForm.get('toAccount')?.hasError('required')">
+                      Account number is required
+                    </mat-error>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Amount</mat-label>
+                    <input matInput type="number" formControlName="amount" placeholder="Enter amount" min="0.01" step="0.01">
+                    <mat-icon matSuffix>attach_money</mat-icon>
+                    <mat-error *ngIf="transferForm.get('amount')?.hasError('required')">
+                      Amount is required
+                    </mat-error>
+                    <mat-error *ngIf="transferForm.get('amount')?.hasError('min')">
+                      Amount must be greater than 0
+                    </mat-error>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Description</mat-label>
+                    <input matInput formControlName="description" placeholder="Enter transfer description">
+                    <mat-error *ngIf="transferForm.get('description')?.hasError('required')">
+                      Description is required
+                    </mat-error>
+                  </mat-form-field>
+                </div>
+              </div>
+              
+              <div class="step-actions">
+                <button mat-button (click)="previousStep()">Back</button>
+                <button mat-raised-button color="primary" (click)="nextStep()" [disabled]="transferForm.invalid">
+                  Next
+                </button>
+              </div>
+            </form>
+          </mat-step>
+
+          <!-- Step 3: Confirmation -->
+          <mat-step label="Confirmation">
+            <div class="step-content">
+              <h3>Confirm Transfer</h3>
+              <p>Please review your transfer details</p>
+              
+              <div class="confirmation-details">
+                <div class="detail-row">
+                  <span class="label">Transfer Type:</span>
+                  <span class="value">{{ selectedTransferType === 'INTERNAL' ? 'Internal Transfer' : 'External Transfer' }}</span>
+                </div>
+                
+                <div class="detail-row">
+                  <span class="label">From Account:</span>
+                  <span class="value">{{ getAccountDisplay(transferForm.get('fromAccount')?.value) }}</span>
+                </div>
+                
+                <div class="detail-row">
+                  <span class="label">To Account:</span>
+                  <span class="value">{{ transferForm.get('toAccount')?.value }}</span>
+                </div>
+                
+                <div class="detail-row">
+                  <span class="label">Amount:</span>
+                  <span class="value amount">${{ transferForm.get('amount')?.value | number:'1.2-2' }}</span>
+                </div>
+                
+                <div class="detail-row" *ngIf="transferForm.get('description')?.value">
+                  <span class="label">Description:</span>
+                  <span class="value">{{ transferForm.get('description')?.value }}</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="step-actions">
+              <button mat-button (click)="previousStep()">Back</button>
+              <button 
+                mat-raised-button 
+                color="primary" 
+                (click)="submitTransfer()"
+                [disabled]="loading">
+                <mat-icon *ngIf="!loading">send</mat-icon>
+                {{ loading ? 'Processing...' : 'Confirm Transfer' }}
+              </button>
+            </div>
+          </mat-step>
+        </mat-stepper>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

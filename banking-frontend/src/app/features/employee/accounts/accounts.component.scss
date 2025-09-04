@@ -1,0 +1,37 @@
+.accounts-container {
+  padding: 20px;
+}
+
+.filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.accounts-table {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.account-status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.account-status.active {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.account-status.suspended {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.account-status.inactive {
+  background-color: #f8d7da;
+  color: #721c24;
+}

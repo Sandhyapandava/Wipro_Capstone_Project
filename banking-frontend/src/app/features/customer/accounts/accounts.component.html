@@ -1,0 +1,53 @@
+<div class="accounts-container">
+  <!-- Header -->
+  <div class="accounts-header">
+    <div class="header-content">
+      <div class="header-left">
+        <button mat-icon-button (click)="goBack()" class="back-btn">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h1>My Accounts</h1>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="accounts-content">
+    <div class="accounts-grid" *ngIf="accounts.length > 0; else noAccounts">
+      <mat-card class="account-card" *ngFor="let account of accounts">
+        <mat-card-header>
+          <mat-card-title>{{ account.accountNumber }}</mat-card-title>
+          <mat-card-subtitle>{{ account.accountType }}</mat-card-subtitle>
+        </mat-card-header>
+        
+        <mat-card-content>
+          <div class="account-balance">
+            <span class="balance-label">Available Balance</span>
+            <span class="balance-amount">${{ account.balance | number:'1.2-2' }}</span>
+          </div>
+          
+          <div class="account-status">
+            <mat-chip [color]="getStatusColor(account.status)" selected>
+              {{ account.status }}
+            </mat-chip>
+          </div>
+        </mat-card-content>
+        
+        <mat-card-actions>
+          <button mat-button color="primary" (click)="viewAccountDetails(account)">
+            <mat-icon>visibility</mat-icon>
+            View Details
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+    
+    <ng-template #noAccounts>
+      <div class="no-accounts">
+        <mat-icon>account_balance</mat-icon>
+        <h3>No Accounts Found</h3>
+        <p>You don't have any accounts yet.</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

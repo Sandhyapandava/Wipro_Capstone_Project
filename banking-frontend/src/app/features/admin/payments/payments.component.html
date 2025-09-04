@@ -1,0 +1,101 @@
+<div class="payments-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Payment Management</mat-card-title>
+      <mat-card-subtitle>Monitor and manage all payment transactions</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="filters">
+        <mat-form-field appearance="outline">
+          <mat-label>Search Payments</mat-label>
+          <input matInput [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()" placeholder="Search by transaction ID or amount">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Payment Status</mat-label>
+          <mat-select [(ngModel)]="selectedStatus" (ngModelChange)="onStatusChange()">
+            <mat-option value="">All</mat-option>
+            <mat-option value="PENDING">Pending</mat-option>
+            <mat-option value="COMPLETED">Completed</mat-option>
+            <mat-option value="FAILED">Failed</mat-option>
+            <mat-option value="CANCELLED">Cancelled</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Transfer Type</mat-label>
+          <mat-select [(ngModel)]="selectedTransferType" (ngModelChange)="onTypeChange()">
+            <mat-option value="">All</mat-option>
+            <mat-option value="INTERNAL">Internal</mat-option>
+            <mat-option value="EXTERNAL">External</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <table mat-table [dataSource]="filteredPayments" matSort class="payments-table">
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Transaction ID</th>
+          <td mat-cell *matCellDef="let payment">{{ payment.id }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="fromAccount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>From Account</th>
+          <td mat-cell *matCellDef="let payment">{{ payment.fromAccountId }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="toAccount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>To Account</th>
+          <td mat-cell *matCellDef="let payment">{{ payment.toAccountId }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="amount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Amount</th>
+          <td mat-cell *matCellDef="let payment">${{ payment.amount | number:'1.2-2' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="transferType">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Type</th>
+          <td mat-cell *matCellDef="let payment">{{ payment.transferType }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+          <td mat-cell *matCellDef="let payment">
+            <span [class]="'payment-status ' + payment.status.toLowerCase()">
+              {{ payment.status }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="timestamp">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Date</th>
+          <td mat-cell *matCellDef="let payment">{{ payment.timestamp | date:'short' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let payment">
+            <button mat-icon-button color="primary" (click)="viewPayment(payment)">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            <button mat-icon-button color="accent" (click)="approvePayment(payment)" 
+                    *ngIf="payment.status === 'PENDING'">
+              <mat-icon>check</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="rejectPayment(payment)"
+                    *ngIf="payment.status === 'PENDING'">
+              <mat-icon>close</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page of payments"></mat-paginator>
+    </mat-card-content>
+  </mat-card>
+</div>

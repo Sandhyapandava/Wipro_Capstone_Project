@@ -1,0 +1,89 @@
+<div class="accounts-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Account Management</mat-card-title>
+      <mat-card-subtitle>Manage all accounts in the system</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="filters">
+        <mat-form-field appearance="outline">
+          <mat-label>Search Accounts</mat-label>
+          <input matInput [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()" placeholder="Search by account number or customer name">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Account Type</mat-label>
+          <mat-select [(ngModel)]="selectedAccountType" (ngModelChange)="onTypeChange()">
+            <mat-option value="">All</mat-option>
+            <mat-option value="SAVINGS">Savings</mat-option>
+            <mat-option value="CHECKING">Checking</mat-option>
+            <mat-option value="FIXED_DEPOSIT">Fixed Deposit</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Account Status</mat-label>
+          <mat-select [(ngModel)]="selectedAccountStatus" (ngModelChange)="onStatusChange()">
+            <mat-option value="">All</mat-option>
+            <mat-option value="ACTIVE">Active</mat-option>
+            <mat-option value="SUSPENDED">Suspended</mat-option>
+            <mat-option value="CLOSED">Closed</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <table mat-table [dataSource]="filteredAccounts" matSort class="accounts-table">
+        <ng-container matColumnDef="accountNumber">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Account Number</th>
+          <td mat-cell *matCellDef="let account">{{ account.accountNumber }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="customerName">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Customer ID</th>
+          <td mat-cell *matCellDef="let account">{{ account.customerId }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="accountType">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Account Type</th>
+          <td mat-cell *matCellDef="let account">{{ account.accountType }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="balance">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Balance</th>
+          <td mat-cell *matCellDef="let account">${{ account.balance | number:'1.2-2' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+          <td mat-cell *matCellDef="let account">
+            <span [class]="'account-status ' + account.status.toLowerCase()">
+              {{ account.status }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let account">
+            <button mat-icon-button color="primary" (click)="viewAccount(account)">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            <button mat-icon-button color="accent" (click)="editAccount(account)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="suspendAccount(account)">
+              <mat-icon>block</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" aria-label="Select page of accounts"></mat-paginator>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,135 @@
+<div class="profile-container">
+  <!-- Header -->
+  <div class="profile-header">
+    <div class="header-content">
+      <div class="header-left">
+        <button mat-icon-button (click)="goBack()" class="back-btn">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h1>My Profile</h1>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="profile-content">
+    <div class="profile-grid">
+      <!-- Personal Information -->
+      <mat-card class="profile-card">
+        <mat-card-header>
+          <mat-card-title>Personal Information</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="profile-info" *ngIf="customerProfile">
+            <div class="info-row">
+              <span class="label">Full Name:</span>
+              <span class="value">{{ customerProfile.fullName }}</span>
+            </div>
+            
+            <div class="info-row">
+              <span class="label">Email:</span>
+              <span class="value">{{ customerProfile.email }}</span>
+            </div>
+            
+            <div class="info-row">
+              <span class="label">Phone Number:</span>
+              <span class="value">{{ customerProfile.phoneNumber }}</span>
+            </div>
+            
+            <div class="info-row">
+              <span class="label">Address:</span>
+              <span class="value">{{ customerProfile.address }}</span>
+            </div>
+            
+            <div class="info-row">
+              <span class="label">KYC Status:</span>
+              <mat-chip [color]="getKycStatusColor(customerProfile.kycStatus)" selected>
+                {{ customerProfile.kycStatus }}
+              </mat-chip>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Account Information -->
+      <mat-card class="profile-card">
+        <mat-card-header>
+          <mat-card-title>Account Information</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="account-info" *ngIf="currentUser">
+            <div class="info-row">
+              <span class="label">Username:</span>
+              <span class="value">{{ currentUser.username }}</span>
+            </div>
+            
+            <div class="info-row">
+              <span class="label">Email:</span>
+              <span class="value">{{ currentUser.email }}</span>
+            </div>
+            
+            <div class="info-row">
+              <span class="label">Role:</span>
+              <span class="value">{{ currentUser.role }}</span>
+            </div>
+            
+            <div class="info-row">
+              <span class="label">OTP Verified:</span>
+              <span class="value">{{ currentUser.otpVerified ? 'Yes' : 'No' }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Security Settings -->
+      <mat-card class="profile-card">
+        <mat-card-header>
+          <mat-card-title>Security Settings</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="security-options">
+            <button mat-button color="primary" class="security-btn">
+              <mat-icon>lock</mat-icon>
+              Change Password
+            </button>
+            
+            <button mat-button color="primary" class="security-btn">
+              <mat-icon>security</mat-icon>
+              Two-Factor Authentication
+            </button>
+            
+            <button mat-button color="primary" class="security-btn">
+              <mat-icon>notifications</mat-icon>
+              Notification Preferences
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Quick Actions -->
+      <mat-card class="profile-card">
+        <mat-card-header>
+          <mat-card-title>Quick Actions</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="quick-actions">
+            <button mat-button color="primary" class="action-btn">
+              <mat-icon>edit</mat-icon>
+              Edit Profile
+            </button>
+            
+            <button mat-button color="primary" class="action-btn">
+              <mat-icon>download</mat-icon>
+              Download Statement
+            </button>
+            
+            <button mat-button color="warn" class="action-btn" (click)="logout()">
+              <mat-icon>logout</mat-icon>
+              Logout
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
